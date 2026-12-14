@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#2F87F2">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; connect-src https://parseapi.back4app.com">
+  <title>BeFitMe AI — Admin sign in</title>
+  <link rel="icon" href="images/favicon.png">
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/login.js"></script>
+</head>
+<body>
+  <main class="card">
+    <img class="logo" src="images/app-icon.png" alt="" width="96" height="96">
+    <h1>Welcome to BeFitMe AI</h1>
+    <p class="subtitle">Study administration</p>
+
+    <form id="login-form" novalidate>
+      <label for="username">Username</label>
+      <input id="username" name="username" type="text" autocomplete="username"
+             autocapitalize="none" spellcheck="false" required>
+
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password"
+             autocomplete="current-password" required>
+
+      <p id="message" class="message" role="alert" hidden></p>
+
+      <button id="submit" type="submit">Sign in</button>
+    </form>
+
+    <p class="note">For authorized study staff only.</p>
+  </main>
+</body>
+</html>

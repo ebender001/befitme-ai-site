@@ -1,0 +1,85 @@
+/* Colors from the app icon (Theme.swift in the watch app). */
+:root {
+  --blue: #2f87f2;
+  --deep-blue: #1245b8;
+  --navy: #0b2a6b;
+  --sparkle: #bfebfd;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--navy);
+  background: linear-gradient(135deg, var(--blue), var(--deep-blue)) fixed;
+}
+
+[hidden] { display: none !important; }
+
+.card {
+  width: 100%;
+  max-width: 380px;
+  padding: 32px;
+  border-radius: 20px;
+  background: #fff;
+  text-align: center;
+  box-shadow: 0 20px 50px rgb(11 42 107 / 0.35);
+}
+
+.logo { border-radius: 22px; }
+
+h1 { margin: 16px 0 4px; font-size: 1.5rem; }
+
+.subtitle { margin: 0 0 24px; color: var(--deep-blue); }
+
+form { display: flex; flex-direction: column; text-align: left; }
+
+label { margin-bottom: 6px; font-size: 0.875rem; font-weight: 600; }
+
+input {
+  margin-bottom: 16px;
+  padding: 10px 12px;
+  font: inherit;
+  color: inherit;
+  border: 1px solid #b7c6e3;
+  border-radius: 10px;
+}
+
+input:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: var(--navy);
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+button:hover { background: var(--deep-blue); }
+button:disabled { opacity: 0.6; cursor: progress; }
+
+.message {
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 0.875rem;
+  color: #8a1c1c;
+  background: #fdecec;
+}
+
+.note { margin: 20px 0; font-size: 0.8125rem; color: #52638a; }
+.card > .note:last-child { margin-bottom: 0; }
