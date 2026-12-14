@@ -42,6 +42,12 @@ export async function logIn(username, password) {
   return user;
 }
 
+/** Runs a Cloud Code function and returns its result. */
+export async function callFunction(name, params = {}) {
+  const data = await request(`/functions/${name}`, { method: "POST", body: params });
+  return data.result;
+}
+
 export const currentUser = () => request("/users/me");
 
 export async function logOut() {
