@@ -141,3 +141,31 @@ dialog .note { margin: 0; }
   overflow: hidden;
   clip-path: inset(50%);
 }
+
+/* Top-right site links, on a navy pill so they read on the light blue. */
+.site-nav {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+}
+.site-nav a {
+  display: inline-block;
+  padding: 8px 14px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #fff;
+  text-decoration: none;
+  background: rgb(11 42 107 / 0.65);
+  border-radius: 999px;
+}
+.site-nav a:hover { background: var(--navy); }
+.site-nav a:focus-visible { outline: 3px solid var(--sparkle); outline-offset: 2px; }
+
+/* Long-form pages (privacy policy) */
+.card.doc { max-width: 720px; margin: 56px 0 24px; line-height: 1.55; text-align: left; align-self: start; }
+.doc h2 { margin: 28px 0 8px; font-size: 1.125rem; }
+.doc h3 { margin: 16px 0 6px; font-size: 1rem; color: var(--deep-blue); }
+.doc p, .doc ul { margin: 0 0 12px; }
+.doc ul { padding-left: 22px; }
+.doc li { margin-bottom: 4px; }
+mark { background: #fff1a8; color: inherit; padding: 0 3px; border-radius: 3px; }
