@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#2F87F2">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; connect-src https://parseapi.back4app.com">
+  <title>BeFitMe AI — Users</title>
+  <link rel="icon" href="images/favicon.png">
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/users.js"></script>
+</head>
+<body>
+  <main class="card wide" id="content" hidden>
+    <header>
+      <img class="logo" src="images/app-icon.png" alt="" width="48" height="48">
+      <div>
+        <h1>BeFitMe AI</h1>
+        <p class="subtitle">Signed in as <span id="who"></span></p>
+      </div>
+      <button id="sign-out" type="button" class="secondary">Sign out</button>
+    </header>
+    <nav id="menu" class="menu" aria-label="Pages"></nav>
+
+    <section aria-labelledby="users-title">
+      <div class="section-head">
+        <h2 id="users-title">Website users</h2>
+        <button id="invite" type="button">Invite user</button>
+      </div>
+      <p class="note">
+        <strong>Admin</strong> invites and edits users and manages admin codes.
+        <strong>Data</strong> views and edits study data only.
+      </p>
+      <p id="message" class="message" role="alert" hidden></p>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Email</th>
+              <th scope="col">Role</th>
+              <th scope="col">Status</th>
+              <th scope="col"><span class="visually-hidden">Actions</span></th>
+            </tr>
+          </thead>
+          <tbody id="users"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="user-dialog" aria-labelledby="user-title">
+    <form method="dialog">
+      <h2 id="user-title"></h2>
+      <label for="email">Email</label>
+      <input id="email" type="email" maxlength="120" autocomplete="off"
+             autocapitalize="none" spellcheck="false" required>
+      <label for="role">Role</label>
+      <select id="role">
+        <option value="data">Data: view and edit data</option>
+        <option value="admin">Admin: users, codes, data</option>
+      </select>
+      <p id="user-note" class="note"></p>
+      <div class="actions">
+        <button value="cancel" class="secondary" formnovalidate>Cancel</button>
+        <button value="ok" id="user-ok"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title">
+    <form method="dialog">
+      <h2 id="confirm-title"></h2>
+      <p id="confirm-text"></p>
+      <div class="actions">
+        <button value="cancel" class="secondary">Cancel</button>
+        <button value="ok" id="confirm-ok" class="danger"></button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

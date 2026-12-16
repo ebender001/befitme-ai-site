@@ -1,6 +1,7 @@
 // Admin code management. The redirect to the sign-in page is only a
 // convenience: Cloud Code checks the admin role on every request.
-import { callFunction, currentUser, logOut, session } from "./api.js";
+import { callFunction, session } from "./api.js";
+import { startPage } from "./nav.js";
 
 // Parse error codes.
 const INVALID_SESSION = 209;
@@ -143,21 +144,10 @@ async function load() {
 }
 
 async function start() {
-  if (!session.get()) return signedOut();
-  try {
-    const user = await currentUser();
-    $("who").textContent = user.username;
-  } catch {
-    return signedOut();
-  }
-  $("content").hidden = false;
+  await startPage(["admin"]);
   await load().catch(report);
 }
 
 $("add").addEventListener("click", add);
-$("sign-out").addEventListener("click", async () => {
-  await logOut().catch(() => {});
-  location.replace("index.html");
-});
 
-start();
+start().catch(report);

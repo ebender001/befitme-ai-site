@@ -57,3 +57,9 @@ export async function logOut() {
     session.clear();
   }
 }
+
+export const whoAmI = () => callFunction("whoAmI");
+
+/** Sends the "forgot password" email. Succeeds quietly for unknown addresses. */
+export const requestPasswordReset = (email) =>
+  request("/requestPasswordReset", { method: "POST", body: { email } });

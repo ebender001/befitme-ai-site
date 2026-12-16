@@ -42,7 +42,8 @@ form { display: flex; flex-direction: column; text-align: left; }
 
 label { margin-bottom: 6px; font-size: 0.875rem; font-weight: 600; }
 
-input {
+input,
+select {
   margin-bottom: 16px;
   padding: 10px 12px;
   font: inherit;
@@ -122,7 +123,8 @@ dialog {
 }
 dialog::backdrop { background: rgb(11 42 107 / 0.6); }
 dialog form { gap: 8px; }
-dialog input { margin-bottom: 0; }
+dialog input,
+dialog select { margin-bottom: 0; }
 dialog .note { margin: 0; }
 .actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
 
@@ -207,3 +209,29 @@ body.page { display: block; place-items: normal; padding: 0; background: #fff; }
   .page-main { padding: 32px 20px 56px; }
   .page-main h1 { font-size: 1.75rem; }
 }
+
+select { background: #fff; }
+select:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+
+/* Page menu under the header */
+.menu { display: flex; gap: 4px; margin: -8px 0 24px; border-bottom: 1px solid #e1e8f5; }
+.menu a {
+  padding: 8px 14px;
+  color: var(--deep-blue);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+}
+.menu a:hover { background: #f0f5fe; }
+.menu a[aria-current="page"] { color: var(--navy); border-bottom-color: var(--blue); }
+
+/* Plain text button, e.g. Forgot password */
+button.link {
+  margin-top: 12px;
+  padding: 4px;
+  color: var(--deep-blue);
+  font-weight: 500;
+  font-size: 0.875rem;
+  background: none;
+}
+button.link:hover { background: none; text-decoration: underline; }
