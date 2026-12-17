@@ -313,3 +313,10 @@ button.link-cell:hover { background: #e8eefb; }
 .row-actions button.link { margin: 0 0 4px; }
 @media (max-width: 760px) { .export-grid { grid-template-columns: 1fr; } }
 .chart-scroll svg.fluid { display: block; width: 100%; height: auto; }
+
+/* Long lists scroll inside their section, with the column headings kept in view. */
+.chart-scroll.v-scroll { max-height: 380px; overflow-y: auto; }
+.table-scroll.tall { max-height: 420px; overflow-y: auto; }
+.table-scroll.tall thead th { position: sticky; top: 0; z-index: 1; background: #fff; box-shadow: 0 1px 0 #e1e8f5; }
+.table-scroll:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.checks.codes { max-height: 180px; overflow-y: auto; align-content: start; }
