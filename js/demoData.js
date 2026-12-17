@@ -156,13 +156,18 @@ function makeParticipant(index) {
     });
   }
 
+  // Some active watches have not synced for a few days: those days have no rows.
+  if (!ended && rand() < 0.3) days.splice(-(2 + Math.floor(rand() * 3)));
+  const keep = new Set(days.map((d) => d.date));
+  const keptPrompts = prompts.filter((p) => keep.has(p.date));
+
   const lastUploadAt = `${ended ? endDate : TODAY}T${pad(7 + Math.floor(rand() * 12))}:${pad(Math.floor(rand() * 60))}:00`;
   return {
     participant: {
       studyCode: code, startDate, endDate: ended ? endDate : null,
       status: ended ? "ended" : "active", lastUploadAt, appVersion: "1.0 (2)",
     },
-    days, prescriptions, prompts,
+    days, prescriptions, prompts: keptPrompts,
   };
 }
 

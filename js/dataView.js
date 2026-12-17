@@ -2,6 +2,7 @@
 // `root` from rows already in memory. It makes no network calls, so the signed-in
 // page and the public sample page share it.
 import { adherenceGrid, dayBars } from "./charts.js";
+import { weeklyAdherence, completeness, transitions, reasons } from "./cohortCharts.js";
 import { EXPORT_TABLES, buildExportFiles, makeZip } from "./dataExport.js";
 
 export function h(tag, attrs = {}, ...children) {
@@ -69,6 +70,13 @@ export function renderData(root, data) {
     h("p", { class: "note" }, "Each row is a participant and each square is a day. Select a code to see that participant below."),
     legend, gridHost));
 
+  // --- Cohort views
+  root.append(
+    insight("Adherence by week", weeklyAdherence(rows)),
+    insight("Data completeness", completeness(rows, data.today)),
+    insight("Does today predict tomorrow?", transitions(rows)),
+    insight("Reasons at the 6 pm check-in", reasons(rows)));
+
   // --- Participant table
   const tableHost = h("div", { class: "table-scroll tall", tabindex: "0", "aria-label": "Participants, scrollable" });
   root.append(h("section", {}, h("h2", {}, "Participants"), tableHost));
@@ -135,6 +143,37 @@ export function renderData(root, data) {
   }
 
   renderAll();
+}
+
+// One titled section: note, optional legend, the chart, and a table switch when
+// the chart has a table version of the same numbers.
+function insight(title, view) {
+  const body = h("div", { class: "chart-scroll", tabindex: "0", "aria-label": `${title}, scrollable` }, view.chart);
+  const tableToggle = view.table ? h("button", {
+    type: "button", class: "secondary small",
+    onclick: () => {
+      const showing = body.firstChild === view.table;
+      body.replaceChildren(showing ? view.chart : view.table);
+      tableToggle.textContent = showing ? "Show table" : "Show chart";
+    },
+  }, "Show table") : null;
+  return h("section", {},
+    h("div", { class: "section-head" }, h("h2", {}, title), tableToggle),
+    h("p", { class: "note" }, view.note),
+    view.legend ? h("ul", { class: "legend", "aria-label": "Legend" },
+      ...view.legend.map(([k, text]) => segLegend(k, text))) : null,
+    view.empty ? h("p", { class: "note" }, "Nothing to show yet.") : body);
+}
+
+function segLegend(kind, text) {
+  const swatch = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  swatch.setAttribute("width", "16");
+  swatch.setAttribute("height", "16");
+  swatch.setAttribute("aria-hidden", "true");
+  const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+  for (const [k, v] of Object.entries({ x: 1, y: 1, width: 14, height: 14, rx: 3, class: `seg ${kind}` })) rect.setAttribute(k, v);
+  swatch.append(rect);
+  return h("li", {}, swatch, text);
 }
 
 function legendItem(state, text, dot = false) {

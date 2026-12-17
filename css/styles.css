@@ -320,3 +320,19 @@ button.link-cell:hover { background: #e8eefb; }
 .table-scroll.tall thead th { position: sticky; top: 0; z-index: 1; background: #fff; box-shadow: 0 1px 0 #e1e8f5; }
 .table-scroll:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
 .checks.codes { max-height: 180px; overflow-y: auto; align-content: start; }
+
+/* Cohort views. One deep blue for single-series marks; gray with a pattern and a dashed outline for the two kinds of missing data. */
+.line-main { stroke: #1245b8; stroke-width: 2; }
+.dot-main { fill: #1245b8; stroke: #fff; stroke-width: 2; }
+.dot-main.thin { fill: #fff; stroke: #1245b8; stroke-width: 2; }
+.seg.worn { fill: #1245b8; }
+.seg.unworn { fill: #c7cfe0; }
+.seg.missing { fill: #fff; stroke: #7a89aa; stroke-width: 1.5; stroke-dasharray: 3 2; }
+.reasons h3 { margin: 14px 0 4px; font-size: 0.9375rem; color: var(--navy); }
+.trans-table { width: 100%; max-width: 640px; border-collapse: separate; border-spacing: 4px; }
+.trans-table th, .trans-table td { padding: 10px 12px; text-align: center; }
+.trans-table tbody th { text-align: left; }
+.trans-table td.trans { border-radius: 8px; color: var(--navy); background: rgb(37 125 224 / calc(0.08 + var(--share, 0) * 0.5)); }
+.trans-table td.trans.not_met { background: rgb(244 114 48 / calc(0.08 + var(--share, 0) * 0.5)); }
+.trans-table td.trans span { display: block; font-size: 0.8125rem; color: #3b4d78; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
