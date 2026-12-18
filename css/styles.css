@@ -336,3 +336,7 @@ button.link-cell:hover { background: #e8eefb; }
 .trans-table td.trans.not_met { background: rgb(244 114 48 / calc(0.08 + var(--share, 0) * 0.5)); }
 .trans-table td.trans span { display: block; font-size: 0.8125rem; color: #3b4d78; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.names-row { display: grid; grid-template-columns: 1fr minmax(220px, 1fr); gap: 12px; align-items: center; margin: 14px 0 0; }
+.names-row label { margin: 0; font-weight: 400; }
+.names-row select { width: 100%; }
+@media (max-width: 760px) { .names-row { grid-template-columns: 1fr; } }

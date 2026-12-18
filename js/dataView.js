@@ -196,6 +196,9 @@ function exportPanel(data, rows) {
   const tableBoxes = new Map();
   const codeBoxes = new Map();
   const note = h("input", { type: "checkbox", id: "x-note" });
+  const names = h("select", { id: "x-names", onchange: () => refresh() },
+    h("option", { value: "readable" }, "Readable (Resting heart rate (bpm))"),
+    h("option", { value: "code" }, "Short code names (resting_hr)"));
   const preview = h("pre", { class: "preview", tabindex: "0", "aria-label": "Preview of the main table" });
   const summary = h("p", { class: "note", "aria-live": "polite" });
   const download = h("button", { type: "button", onclick: save }, "Download ZIP");
@@ -220,6 +223,7 @@ function exportPanel(data, rows) {
       tables: new Set([...tableBoxes].filter(([, b]) => b.checked).map(([k]) => k)),
       codes: new Set([...codeBoxes].filter(([, b]) => b.checked).map(([k]) => k)),
       includeNote: note.checked,
+      names: names.value,
     };
   }
 
@@ -260,6 +264,9 @@ function exportPanel(data, rows) {
           h("button", { type: "button", class: "link", onclick: () => setAll(true) }, "Select all"),
           h("button", { type: "button", class: "link", onclick: () => setAll(false) }, "Select none")),
         h("ul", { class: "checks codes" }, ...people))),
+    h("p", { class: "names-row" },
+      h("label", { for: "x-names" }, "Column headings", h("span", { class: "hint" },
+        "The data dictionary lists both versions of every name either way.")), names),
     h("p", { class: "check-row" }, note,
       h("label", { for: "x-note" }, "Include the free-text note typed under “Other” at the check-in",
         h("span", { class: "hint" }, "Off by default: participants may type something identifying."))),

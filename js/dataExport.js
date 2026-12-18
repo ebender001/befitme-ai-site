@@ -12,69 +12,69 @@ const FILES = {
   dictionary: "data_dictionary.csv",
 };
 
-// column: [name, description, type]
+// column: [code name, description, type, readable name]
 const PARTICIPANT_COLUMNS = [
-  ["study_code", "Participant code assigned by the study coordinator, e.g. BFM-101.", "text"],
-  ["start_date", "First day the watch was worn in the study (local calendar date).", "date"],
-  ["end_date", "Day of the last record for participants whose watch was handed back. Empty while active.", "date"],
-  ["status", "active, or ended after handback.", "text"],
-  ["days_observed", "Number of daily records uploaded.", "integer"],
-  ["last_upload_at", "When data was last received from the watch (UTC).", "datetime"],
-  ["app_version", "App version and build that last uploaded.", "text"],
+  ["study_code", "Participant code assigned by the study coordinator, e.g. BFM-101.", "text", "Study code"],
+  ["start_date", "First day the watch was worn in the study (local calendar date).", "date", "Start date"],
+  ["end_date", "Day of the last record for participants whose watch was handed back. Empty while active.", "date", "End date"],
+  ["status", "active, or ended after handback.", "text", "Status"],
+  ["days_observed", "Number of daily records uploaded.", "integer", "Days with data"],
+  ["last_upload_at", "When data was last received from the watch (UTC).", "datetime", "Last upload (UTC)"],
+  ["app_version", "App version and build that last uploaded.", "text", "App version"],
 ];
 
 const DAY_COLUMNS = [
-  ["study_code", "Participant code.", "text"],
-  ["date", "Local calendar date of the record (YYYY-MM-DD).", "date"],
-  ["study_day", "Days since the participant's first record (0 is the first day).", "integer"],
-  ["tz_offset_minutes", "Minutes the watch's clock was ahead of UTC that day. Add it to a UTC timestamp for local time.", "integer"],
-  ["steps", "Steps recorded by the watch. Empty means not recorded, not zero.", "integer"],
-  ["distance_m", "Walking and running distance in metres.", "integer"],
-  ["exercise_minutes", "Apple exercise minutes.", "integer"],
-  ["stand_minutes", "Minutes the participant stood.", "integer"],
-  ["workout_count", "Workouts started on the watch.", "integer"],
-  ["heart_rate_mean", "Mean heart rate (beats/min).", "number"],
-  ["resting_hr", "Resting heart rate (beats/min).", "number"],
-  ["walking_hr", "Walking heart rate average (beats/min).", "number"],
-  ["hrv_sdnn_ms", "Heart rate variability, SDNN (ms).", "number"],
-  ["respiratory_rate", "Respiratory rate (breaths/min).", "number"],
-  ["spo2_pct", "Blood oxygen saturation (%).", "number"],
-  ["vo2max", "Cardio fitness estimate (mL/kg/min); measured only occasionally.", "number"],
-  ["wrist_temp_c", "Sleeping wrist temperature (C).", "number"],
-  ["sleep_minutes", "Minutes asleep the night ending on this date.", "integer"],
-  ["wear_fraction", "Fraction of the day the watch was worn (0 to 1). Use it to tell unworn days from inactive days.", "number"],
-  ["battery_min_pct", "Lowest battery level during the day (%).", "integer"],
-  ["charging_minutes", "Minutes on the charger.", "integer"],
-  ["target_type", "What the day's goal measured (steps or exercise_minutes).", "text"],
-  ["target_value", "The goal for the day.", "number"],
-  ["actual_value", "What the watch recorded for that goal.", "number"],
-  ["outcome_status", "met, not_met, or unobservable (watch not worn). Empty for today.", "text"],
-  ["did_exercise", "Answer to the 6 pm check-in: did the participant exercise today. 1 yes, 0 no.", "boolean"],
-  ["check_in_reasons", "Reasons chosen at the check-in, separated by semicolons.", "text"],
-  ["check_in_other_text", "Free-text note typed under Other. Present only when the note switch is on.", "text"],
-  ["check_in_answered_at", "When the check-in was answered (UTC).", "datetime"],
-  ["adherent_next_day", "Derived at export. 1 if the next calendar day's outcome was met, 0 if not met. Empty if the next day is unobservable or missing. This is the prediction label for the 6 pm check-in.", "boolean"],
+  ["study_code", "Participant code.", "text", "Study code"],
+  ["date", "Local calendar date of the record (YYYY-MM-DD).", "date", "Date"],
+  ["study_day", "Days since the participant's first record (0 is the first day).", "integer", "Study day"],
+  ["tz_offset_minutes", "Minutes the watch's clock was ahead of UTC that day. Add it to a UTC timestamp for local time.", "integer", "Time zone offset (minutes from UTC)"],
+  ["steps", "Steps recorded by the watch. Empty means not recorded, not zero.", "integer", "Steps"],
+  ["distance_m", "Walking and running distance in metres.", "integer", "Distance (m)"],
+  ["exercise_minutes", "Apple exercise minutes.", "integer", "Exercise (min)"],
+  ["stand_minutes", "Minutes the participant stood.", "integer", "Stand (min)"],
+  ["workout_count", "Workouts started on the watch.", "integer", "Workouts"],
+  ["heart_rate_mean", "Mean heart rate (beats/min).", "number", "Heart rate, average (bpm)"],
+  ["resting_hr", "Resting heart rate (beats/min).", "number", "Resting heart rate (bpm)"],
+  ["walking_hr", "Walking heart rate average (beats/min).", "number", "Walking heart rate (bpm)"],
+  ["hrv_sdnn_ms", "Heart rate variability, SDNN (ms).", "number", "Heart rate variability, SDNN (ms)"],
+  ["respiratory_rate", "Respiratory rate (breaths/min).", "number", "Respiratory rate (breaths/min)"],
+  ["spo2_pct", "Blood oxygen saturation (%).", "number", "Blood oxygen (%)"],
+  ["vo2max", "Cardio fitness estimate (mL/kg/min); measured only occasionally.", "number", "VO2 max (mL/kg/min)"],
+  ["wrist_temp_c", "Sleeping wrist temperature (C).", "number", "Wrist temperature (C)"],
+  ["sleep_minutes", "Minutes asleep the night ending on this date.", "integer", "Sleep (min)"],
+  ["wear_fraction", "Fraction of the day the watch was worn (0 to 1). Use it to tell unworn days from inactive days.", "number", "Watch worn (fraction of day)"],
+  ["battery_min_pct", "Lowest battery level during the day (%).", "integer", "Lowest battery (%)"],
+  ["charging_minutes", "Minutes on the charger.", "integer", "Time on charger (min)"],
+  ["target_type", "What the day's goal measured (steps or exercise_minutes).", "text", "Goal type"],
+  ["target_value", "The goal for the day.", "number", "Goal"],
+  ["actual_value", "What the watch recorded for that goal.", "number", "Recorded toward goal"],
+  ["outcome_status", "met, not_met, or unobservable (watch not worn). Empty for today.", "text", "Goal outcome"],
+  ["did_exercise", "Answer to the 6 pm check-in: did the participant exercise today. 1 yes, 0 no.", "boolean", "Said they exercised (6 pm check-in, 1 yes 0 no)"],
+  ["check_in_reasons", "Reasons chosen at the check-in, separated by semicolons.", "text", "Check-in reasons"],
+  ["check_in_other_text", "Free-text note typed under Other. Present only when the note switch is on.", "text", "Check-in note (Other)"],
+  ["check_in_answered_at", "When the check-in was answered (UTC).", "datetime", "Check-in answered at (UTC)"],
+  ["adherent_next_day", "Derived at export. 1 if the next calendar day's outcome was met, 0 if not met. Empty if the next day is unobservable or missing. This is the prediction label for the 6 pm check-in.", "boolean", "Met goal next day (1 yes 0 no)"],
 ];
 
 const PRESCRIPTION_COLUMNS = [
-  ["study_code", "Participant code.", "text"],
-  ["target_type", "steps or exercise_minutes.", "text"],
-  ["target_value", "The daily target.", "number"],
-  ["start_date", "First day the target applied.", "date"],
-  ["end_date", "Last day the target applied. Empty if still in force.", "date"],
+  ["study_code", "Participant code.", "text", "Study code"],
+  ["target_type", "steps or exercise_minutes.", "text", "Goal type"],
+  ["target_value", "The daily target.", "number", "Goal"],
+  ["start_date", "First day the target applied.", "date", "First day"],
+  ["end_date", "Last day the target applied. Empty if still in force.", "date", "Last day"],
 ];
 
 const PROMPT_COLUMNS = [
-  ["study_code", "Participant code.", "text"],
-  ["date", "Local date of the prompt.", "date"],
-  ["study_day", "Days since the participant's first record.", "integer"],
-  ["kind", "daily_checkin or intraday.", "text"],
-  ["trigger", "What caused the prompt.", "text"],
-  ["item_id", "Which question was asked.", "text"],
-  ["sent_at", "When the prompt was due (UTC).", "datetime"],
-  ["tz_offset_minutes", "Minutes the watch's clock was ahead of UTC.", "integer"],
-  ["outcome", "answered, dismissed, or expired.", "text"],
-  ["answered_at", "When it was answered (UTC).", "datetime"],
+  ["study_code", "Participant code.", "text", "Study code"],
+  ["date", "Local date of the prompt.", "date", "Date"],
+  ["study_day", "Days since the participant's first record.", "integer", "Study day"],
+  ["kind", "daily_checkin or intraday.", "text", "Question kind"],
+  ["trigger", "What caused the prompt.", "text", "Trigger"],
+  ["item_id", "Which question was asked.", "text", "Question"],
+  ["sent_at", "When the prompt was due (UTC).", "datetime", "Due at (UTC)"],
+  ["tz_offset_minutes", "Minutes the watch's clock was ahead of UTC.", "integer", "Time zone offset (minutes from UTC)"],
+  ["outcome", "answered, dismissed, or expired.", "text", "Result"],
+  ["answered_at", "When it was answered (UTC).", "datetime", "Answered at (UTC)"],
 ];
 
 const TABLES = {
@@ -125,13 +125,21 @@ function nextDayLabels(days) {
   };
 }
 
+// Rounded for reading: the watch's averages carry far more digits than mean anything.
+const round = (value, places = 0) => {
+  if (value === null || value === undefined) return value;
+  const k = 10 ** places;
+  return Math.round(value * k) / k;
+};
+
 function dayRow(d, label, includeNote) {
   return [
     d.studyCode, d.date, d.studyDay, d.tzOffsetMinutes,
-    d.steps, d.distanceM, d.exerciseMinutes, d.standMinutes, d.workoutCount,
-    d.heartRateMean, d.restingHr, d.walkingHr, d.hrvSdnn, d.respiratoryRate,
-    d.spo2, d.vo2max, d.wristTempC, d.sleepMinutes, d.wearFraction,
-    d.batteryMinPct, d.chargingMinutes,
+    d.steps, round(d.distanceM), d.exerciseMinutes, d.standMinutes, d.workoutCount,
+    round(d.heartRateMean, 1), round(d.restingHr, 1), round(d.walkingHr, 1),
+    round(d.hrvSdnn, 1), round(d.respiratoryRate, 1),
+    round(d.spo2, 1), round(d.vo2max, 1), round(d.wristTempC, 2), d.sleepMinutes, round(d.wearFraction, 3),
+    round(d.batteryMinPct), round(d.chargingMinutes),
     d.targetType, d.targetValue, d.actualValue, d.outcomeStatus,
     d.didExercise, d.reasons ? d.reasons.join(";") : null,
     includeNote ? d.otherText : null, d.checkInAnsweredAt, label(d),
@@ -140,10 +148,12 @@ function dayRow(d, label, includeNote) {
 
 /**
  * data: { participants, days, prescriptions, prompts } (study codes only)
- * options: { tables: Set of keys, includeNote: boolean, codes: Set of study codes }
+ * options: { tables, includeNote, codes, names }
+ * names: "readable" (column headings like “Resting heart rate (bpm)”, the default) or
+ * "code" (short names like resting_hr). The dictionary lists both either way.
  * Returns [{ name, text }] in the order they go into the ZIP.
  */
-export function buildExportFiles(data, { tables, includeNote, codes }) {
+export function buildExportFiles(data, { tables, includeNote, codes, names = "readable" }) {
   const keep = (row) => codes.has(row.studyCode);
   const participants = data.participants.filter(keep);
   const days = data.days.filter(keep)
@@ -175,14 +185,15 @@ export function buildExportFiles(data, { tables, includeNote, codes }) {
       columns = columns.filter((_, i) => i !== at);
       rows = rows.map((r) => r.filter((_, i) => i !== at));
     }
-    files.push({ name: table.file, text: csv(columns.map((c) => c[0]), rows) });
-    for (const [name, description, type] of columns) {
-      dictionary.push([table.file, name, type, description]);
+    const heading = (c) => (names === "code" ? c[0] : c[3]);
+    files.push({ name: table.file, text: csv(columns.map(heading), rows) });
+    for (const c of columns) {
+      dictionary.push([table.file, heading(c), c[0], c[2], c[1]]);
     }
   }
   files.push({
     name: FILES.dictionary,
-    text: csv(["file", "column", "type", "description"], dictionary),
+    text: csv(["file", "column", "code_name", "type", "description"], dictionary),
   });
   return files;
 }
