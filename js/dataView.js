@@ -195,7 +195,7 @@ function legendItem(state, text, dot = false) {
 function exportPanel(data, rows) {
   const tableBoxes = new Map();
   const codeBoxes = new Map();
-  const note = h("input", { type: "checkbox", id: "x-note" });
+  const note = h("input", { type: "checkbox", id: "x-note", checked: true });
   const names = h("select", { id: "x-names", onchange: () => refresh() },
     h("option", { value: "readable" }, "Readable (Resting heart rate (bpm))"),
     h("option", { value: "code" }, "Short code names (resting_hr)"));
@@ -269,7 +269,7 @@ function exportPanel(data, rows) {
         "The data dictionary lists both versions of every name either way.")), names),
     h("p", { class: "check-row" }, note,
       h("label", { for: "x-note" }, "Include the free-text note typed under “Other” at the check-in",
-        h("span", { class: "hint" }, "Off by default: participants may type something identifying."))),
+        h("span", { class: "hint" }, "On by default. Participants are asked not to give personal information, but they may type something identifying, so untick this before sharing the file outside the study team."))),
     summary,
     h("p", { class: "note" }, "Preview of the first rows of the main table:"),
     preview,

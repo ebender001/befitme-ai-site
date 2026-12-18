@@ -2,7 +2,7 @@
 // Everything runs in the browser from rows the page already holds, so the
 // export carries no more than the viewer shows: the study code only, no
 // participant UUIDs, no watch numbers. The free-text "Other" note is left out
-// unless it is switched on.
+// only when the note option is unticked in the download panel.
 
 const FILES = {
   participants: "participants.csv",
@@ -51,7 +51,7 @@ const DAY_COLUMNS = [
   ["outcome_status", "met, not_met, or unobservable (watch not worn). Empty for today.", "text", "Goal outcome"],
   ["did_exercise", "Answer to the 6 pm check-in: did the participant exercise today. 1 yes, 0 no.", "boolean", "Said they exercised (6 pm check-in, 1 yes 0 no)"],
   ["check_in_reasons", "Reasons chosen at the check-in, separated by semicolons.", "text", "Check-in reasons"],
-  ["check_in_other_text", "Free-text note typed under Other. Present only when the note switch is on.", "text", "Check-in note (Other)"],
+  ["check_in_other_text", "Free-text note typed under Other. Present only when the note option is ticked in the download panel.", "text", "Check-in note (Other)"],
   ["check_in_answered_at", "When the check-in was answered (UTC).", "datetime", "Check-in answered at (UTC)"],
   ["adherent_next_day", "Derived at export. 1 if the next calendar day's outcome was met, 0 if not met. Empty if the next day is unobservable or missing. This is the prediction label for the 6 pm check-in.", "boolean", "Met goal next day (1 yes 0 no)"],
 ];
